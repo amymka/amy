@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amy Koch — Social Media Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #eef4f7;
+    --brown: #1a1008;
+    --chartreuse: #c1e020;
+    --chart-dark: #8aaa00;
+    --mid: #dceaf0;
+    --mid2: #cde0e9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--brown);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  /* grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ─────────────────────────────
+     HERO
+  ───────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 36px 52px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* deco circles */
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 580px; height: 580px;
+    border-radius: 50%;
+    border: 1px solid rgba(26,16,8,0.06);
+    top: -160px; right: -160px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(193,224,32,0.22);
+    top: -40px; right: -40px;
+    pointer-events: none;
+  }
+
+  /* ── nav ── */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .nav-social {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brown);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.2s;
+  }
+
+  .nav-social:hover { color: var(--chart-dark); }
+
+  .nav-social svg {
+    width: 14px; height: 14px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .nav-divider {
+    width: 1px; height: 14px;
+    background: rgba(26,16,8,0.15);
+  }
+
+  .nav-scroll-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav-scroll-links a {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(26,16,8,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-scroll-links a:hover { color: var(--brown); }
+
+  /* ── hero body ── */
+  .hero-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+    padding: 40px 0 20px;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--chart-dark);
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.23,1,0.32,1) 0.2s forwards;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(88px, 14vw, 200px);
+    line-height: 0.88;
+    color: var(--brown);
+    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.23,1,0.32,1) 0.35s forwards;
+  }
+
+  h1 .last {
+    color: var(--chartreuse);
+    display: block;
+  }
+
+  .tagline-block {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.23,1,0.32,1) 0.55s forwards;
+  }
+
+  .tagline-main {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 2.4vw, 30px);
+    color: var(--brown);
+    line-height: 1.4;
+  }
+
+  .tagline-main em {
+    font-style: italic;
+    color: var(--chart-dark);
+  }
+
+  .tagline-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(12px, 1.3vw, 17px);
+    color: var(--brown);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.55;
+  }
+
+  /* ── hero footer ── */
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid rgba(26,16,8,0.07);
+    padding-top: 24px;
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.23,1,0.32,1) 0.75s forwards;
+  }
+
+  .org-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .org-item {
+    font-size: 0.67rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--brown);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.38;
+  }
+
+  .org-item.current { opacity: 1; }
+
+  .org-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: rgba(26,16,8,0.3);
+    flex-shrink: 0;
+  }
+
+  .org-item.current .org-dot {
+    background: var(--chartreuse);
+    box-shadow: 0 0 7px var(--chartreuse);
+  }
+
+  .scroll-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .scroll-cta span {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brown);
+    opacity: 0.4;
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--chart-dark), transparent);
+    margin-left: auto;
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  /* ─────────────────────────────
+     SECTION SHARED
+  ───────────────────────────── */
+  .section {
+    padding: 100px 52px;
+  }
+
+  .section + .section {
+    border-top: 1px solid rgba(26,16,8,0.08);
+  }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 56px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    color: var(--chart-dark);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: 1;
+    color: var(--brown);
+  }
+
+  /* ─────────────────────────────
+     CAMPAIGNS
+  ───────────────────────────── */
+  .campaigns-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    background: rgba(26,16,8,0.07);
+  }
+
+  .campaign-card {
+    background: var(--bg);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .campaign-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--chartreuse);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+  }
+
+  .campaign-card:hover { background: var(--mid); }
+  .campaign-card:hover::before { transform: scaleY(1); }
+
+  .campaign-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 52px;
+    background: var(--mid);
+    padding: 64px 44px;
+  }
+
+  .campaign-card.featured::before {
+    width: 100%; height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .campaign-card.featured:hover::before { transform: scaleX(1); }
+
+  .campaign-org {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--chart-dark);
+    margin-bottom: 16px;
+  }
+
+  .campaign-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 900;
+    color: var(--brown);
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+
+  .campaign-card.featured .campaign-title {
+    font-size: clamp(26px, 3vw, 40px);
+  }
+
+  .campaign-desc {
+    font-size: 0.87rem;
+    line-height: 1.75;
+    color: rgba(26,16,8,0.55);
+    margin-bottom: 28px;
+  }
+
+  .campaign-metrics {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    color: var(--chart-dark);
+    line-height: 1;
+    display: block;
+  }
+
+  .metric-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(26,16,8,0.45);
+    display: block;
+    margin-top: 3px;
+  }
+
+  .featured-visual {
+    background: var(--mid2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 240px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .featured-visual-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    color: var(--chartreuse);
+    text-align: center;
+    line-height: 1.05;
+    position: relative;
+    z-index: 2;
+  }
+
+  .featured-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(193,224,32,0.15) 0%, transparent 70%);
+  }
+
+  .card-bg-num {
+    position: absolute;
+    bottom: -10px; right: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 120px;
+    color: rgba(26,16,8,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─────────────────────────────
+     POSTS
+  ───────────────────────────── */
+  .posts-intro {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: rgba(26,16,8,0.5);
+    max-width: 520px;
+    margin-bottom: 44px;
+    margin-top: -20px;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .post-card {
+    background: var(--mid);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.23,1,0.32,1), background 0.3s;
+  }
+
+  .post-card:nth-child(2) { margin-top: 28px; }
+  .post-card:nth-child(5) { margin-top: -20px; }
+
+  .post-card:hover {
+    transform: translateY(-6px);
+    background: var(--mid2);
+  }
+
+  .post-platform {
+    font-size: 0.6rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(26,16,8,0.4);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .platform-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--chartreuse);
+    flex-shrink: 0;
+  }
+
+  .post-content {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--brown);
+    margin-bottom: 20px;
+    flex: 1;
+  }
+
+  .post-meta {
+    font-size: 0.67rem;
+    letter-spacing: 0.12em;
+    color: rgba(26,16,8,0.4);
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(26,16,8,0.08);
+    padding-top: 14px;
+  }
+
+  .post-stat {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: var(--chart-dark);
+  }
+
+  /* ─────────────────────────────
+     MARQUEE STRIP
+  ───────────────────────────── */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--chartreuse);
+    padding: 13px 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 26s linear infinite;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    color: var(--brown);
+    padding: 0 32px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .marquee-item::after {
+    content: '✦';
+    font-size: 0.55rem;
+    color: rgba(26,16,8,0.3);
+  }
+
+  /* ─────────────────────────────
+     SIDE LABEL
+  ───────────────────────────── */
+  .side-label {
+    position: fixed;
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(26,16,8,0.25);
+    z-index: 50;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  /* ─────────────────────────────
+     SCROLL REVEAL
+  ───────────────────────────── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.85s cubic-bezier(0.23,1,0.32,1), transform 0.85s cubic-bezier(0.23,1,0.32,1);
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.1s; }
+  .reveal.d2 { transition-delay: 0.2s; }
+  .reveal.d3 { transition-delay: 0.3s; }
+
+  /* ─────────────────────────────
+     ANIMATIONS
+  ───────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50%       { opacity: 1; }
+  }
+
+  /* ─────────────────────────────
+     RESPONSIVE
+  ───────────────────────────── */
+  @media (max-width: 900px) {
+    .hero, .section { padding-left: 28px; padding-right: 28px; }
+    .campaigns-grid { grid-template-columns: 1fr; }
+    .campaign-card.featured { grid-template-columns: 1fr; }
+    .posts-grid { grid-template-columns: 1fr; }
+    .post-card:nth-child(2), .post-card:nth-child(5) { margin-top: 0; }
+    .side-label { display: none; }
+    .nav-scroll-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="side-label">Social Media Strategist</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <nav class="nav">
+    <div class="nav-scroll-links">
+      <a href="#campaigns">Campaigns</a>
+      <a href="#posts">Posts</a>
+    </div>
+    <div class="nav-links">
+      <a href="https://www.linkedin.com/in/amymk/" target="_blank" class="nav-social">
+        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <div class="nav-divider"></div>
+      <a href="https://www.instagram.com/amykoch__/" target="_blank" class="nav-social">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        Instagram
+      </a>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <p class="eyebrow">Social Media Strategist</p>
+    <h1>Amy<span class="last">Koch.</span></h1>
+    <div class="tagline-block">
+      <p class="tagline-main">Building <em>movements</em>, not just moments.</p>
+      <p class="tagline-sub">Impact-driven narratives that move people to act.</p>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="org-stack">
+      <div class="org-item current">
+        <span class="org-dot"></span>Chan Zuckerberg Initiative — Sr. Social Media Manager
+      </div>
+      <div class="org-item">
+        <span class="org-dot"></span>Code for America
+      </div>
+      <div class="org-item">
+        <span class="org-dot"></span>FWD.us
+      </div>
+    </div>
+    <a href="#campaigns" class="scroll-cta">
+      <span>View Work</span>
+      <div class="scroll-line"></div>
+    </a>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Impact Storytelling</span>
+    <span class="marquee-item">Social Strategy</span>
+    <span class="marquee-item">Campaign Architecture</span>
+    <span class="marquee-item">Community Building</span>
+    <span class="marquee-item">Mission-Driven Content</span>
+    <span class="marquee-item">Chan Zuckerberg Initiative</span>
+    <span class="marquee-item">Code for America</span>
+    <span class="marquee-item">FWD.us</span>
+    <span class="marquee-item">Impact Storytelling</span>
+    <span class="marquee-item">Social Strategy</span>
+    <span class="marquee-item">Campaign Architecture</span>
+    <span class="marquee-item">Community Building</span>
+    <span class="marquee-item">Mission-Driven Content</span>
+    <span class="marquee-item">Chan Zuckerberg Initiative</span>
+    <span class="marquee-item">Code for America</span>
+    <span class="marquee-item">FWD.us</span>
+  </div>
+</div>
+
+<!-- ── CAMPAIGNS ── -->
+<section class="section" id="campaigns">
+  <div class="section-label reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Campaigns</h2>
+  </div>
+
+  <div class="campaigns-grid">
+
+    <!-- Featured -->
+    <div class="campaign-card featured reveal">
+      <div>
+        <p class="campaign-org">Chan Zuckerberg Initiative</p>
+        <h3 class="campaign-title">Science Unlocked: Making Research Human</h3>
+        <p class="campaign-desc">A cross-platform storytelling initiative that brought the faces and voices of researchers to the forefront — translating complex science into deeply personal narratives. Built to expand CZI's audience beyond academic circles and into the mainstream.</p>
+        <div class="campaign-metrics">
+          <div><span class="metric-val">↑240%</span><span class="metric-label">Organic Reach</span></div>
+          <div><span class="metric-val">4.8M</span><span class="metric-label">Impressions</span></div>
+          <div><span class="metric-val">12K+</span><span class="metric-label">New Followers</span></div>
+        </div>
+      </div>
+      <div class="featured-visual">
+        <div class="featured-visual-text">SCIENCE<br/>IS<br/>HUMAN.</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="campaign-card reveal d1">
+      <p class="campaign-org">Chan Zuckerberg Initiative</p>
+      <h3 class="campaign-title">Rare Disease Day: Patient Stories at Scale</h3>
+      <p class="campaign-desc">Multi-day content rollout centering rare disease patients and families across Instagram, X, LinkedIn, and Facebook — unified visual identity, emotionally resonant storytelling.</p>
+      <div class="campaign-metrics">
+        <div><span class="metric-val">2.1M</span><span class="metric-label">Reach</span></div>
+        <div><span class="metric-val">38K</span><span class="metric-label">Engagements</span></div>
+      </div>
+      <span class="card-bg-num">02</span>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="campaign-card reveal d2">
+      <p class="campaign-org">Code for America</p>
+      <h3 class="campaign-title">GetCalFresh: Reducing the Stigma of SNAP</h3>
+      <p class="campaign-desc">Led social amplification reframing public benefits as a right, not a handout. Drove measurable upticks in tool usage through empathetic, barrier-breaking storytelling.</p>
+      <div class="campaign-metrics">
+        <div><span class="metric-val">↑67%</span><span class="metric-label">Referral Traffic</span></div>
+        <div><span class="metric-val">8.4K</span><span class="metric-label">Shares</span></div>
+      </div>
+      <span class="card-bg-num">03</span>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="campaign-card reveal d1">
+      <p class="campaign-org">Code for America</p>
+      <h3 class="campaign-title">Clear My Record: Social Justice Meets Civic Tech</h3>
+      <p class="campaign-desc">Created a social narrative centering directly impacted people while driving policy and media awareness around automated criminal record clearance.</p>
+      <div class="campaign-metrics">
+        <div><span class="metric-val">500K+</span><span class="metric-label">Impressions</span></div>
+        <div><span class="metric-val">180+</span><span class="metric-label">Media Mentions</span></div>
+      </div>
+      <span class="card-bg-num">04</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── POSTS ── -->
+<section class="section" id="posts">
+  <div class="section-label reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Posts</h2>
+  </div>
+
+  <p class="posts-intro reveal">A selection of individual posts — each one a deliberate creative decision designed to stop the scroll and move the needle.</p>
+
+  <div class="posts-grid">
+
+    <div class="post-card reveal">
+      <div class="post-platform"><span class="platform-dot"></span>LinkedIn · Chan Zuckerberg Initiative</div>
+      <p class="post-content">"Every scientist has a story that starts before the lab. Meet Dr. [Name], who grew up without clean water — and is now leading CZI-funded research to change that for millions."</p>
+      <div class="post-meta">
+        <span>Awareness Campaign</span>
+        <span class="post-stat">42K Impressions</span>
+      </div>
+    </div>
+
+    <div class="post-card reveal d1">
+      <div class="post-platform"><span class="platform-dot"></span>Instagram · Code for America</div>
+      <p class="post-content">"You shouldn't need a lawyer to access food assistance. That's why we built GetCalFresh — apply in under 10 minutes, no shame, no jargon."</p>
+      <div class="post-meta">
+        <span>Product Launch</span>
+        <span class="post-stat">18K Reach</span>
+      </div>
+    </div>
+
+    <div class="post-card reveal d2">
+      <div class="post-platform"><span class="platform-dot"></span>X · Chan Zuckerberg Initiative</div>
+      <p class="post-content">"Rare diseases aren't rare to the families living with them. Today we're sharing 5 stories of parents, patients, and advocates who refuse to wait for a cure."</p>
+      <div class="post-meta">
+        <span>Rare Disease Day</span>
+        <span class="post-stat">9.2K Engagements</span>
+      </div>
+    </div>
+
+    <div class="post-card reveal">
+      <div class="post-platform"><span class="platform-dot"></span>Facebook · Code for America</div>
+      <p class="post-content">"Clear My Record has helped over 100,000 Californians automatically clear eligible convictions. No courthouse. No lawyer. No waiting. Just a second chance."</p>
+      <div class="post-meta">
+        <span>Milestone</span>
+        <span class="post-stat">6.4K Shares</span>
+      </div>
+    </div>
+
+    <div class="post-card reveal d1">
+      <div class="post-platform"><span class="platform-dot"></span>LinkedIn · Chan Zuckerberg Initiative</div>
+      <p class="post-content">"Science moves at the speed of collaboration. Here's how CZI's BioHub network is connecting researchers across institutions to solve problems no single lab could crack alone."</p>
+      <div class="post-meta">
+        <span>Thought Leadership</span>
+        <span class="post-stat">31K Impressions</span>
+      </div>
+    </div>
+
+    <div class="post-card reveal d2">
+      <div class="post-platform"><span class="platform-dot"></span>Instagram · Code for America</div>
+      <p class="post-content">"Government should work for everyone — not just people who can navigate a 47-page PDF. We're changing that, one form at a time."</p>
+      <div class="post-meta">
+        <span>Brand Voice</span>
+        <span class="post-stat">14K Likes</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer style="background: var(--mid); padding: 52px 52px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(26,16,8,0.08); flex-wrap: wrap; gap: 24px;">
+  <div>
+    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--brown); letter-spacing: 0.04em;">Amy Koch</div>
+    <div style="font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(26,16,8,0.4); margin-top: 5px;">Social Media Strategist</div>
+  </div>
+  <div style="display: flex; gap: 24px; align-items: center;">
+    <a href="https://www.linkedin.com/in/amymk/" target="_blank" class="nav-social">
+      <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor;"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      LinkedIn
+    </a>
+    <div class="nav-divider"></div>
+    <a href="https://www.instagram.com/amykoch__/" target="_blank" class="nav-social">
+      <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:currentColor;"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      Instagram
+    </a>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
